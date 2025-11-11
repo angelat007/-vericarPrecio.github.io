@@ -1,0 +1,348 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'CENTURY GOTHIC', Arial, sans-serif;
+  background: #ffffff;
+  height: 100vh;
+  overflow: hidden;
+  user-select: none;
+  display: flex;
+  flex-direction: column;
+}
+
+/* MAIN CONTAINER */
+.main-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* LOGO */
+.logo-section {
+  position: absolute;
+  left: 25px;
+  z-index: 10;
+  width: 140px;
+  height: 120px;
+  background: white;
+  border: 6px solid #006938;
+  border-top: none;
+  border-radius: 0 0 70px 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.logo-holder img {
+  width: 85px;
+  height: auto;
+}
+
+/* HEADER */
+.header-section {
+  background: white;
+  padding: 30px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.header-title {
+  font-size: 48px;
+  font-weight: 900;
+  color: #000;
+  text-align: center;
+  letter-spacing: 2px;
+}
+
+/* CONTENT AREA */
+.content-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  padding: 40px;
+  gap: 50px;
+}
+
+/* PUBLICIDAD */
+.ads-section {
+  width: 90%;
+  max-width: 900px;
+  background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.01);
+}
+
+.ads-label {
+  font-size: 50px;
+  color: #000000;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.147);
+  text-align: center;
+}
+
+.ad-item {
+  animation: fadeIn 0.5s ease;
+}
+
+.ad-banner {
+  font-size: 20px;
+  color: #F7BE00;
+  margin-bottom: 5px;
+}
+
+
+.ad-text {
+  font-weight: 500;
+  color: #333;
+}
+
+.ad-price {
+  color: #F7BE00;
+  font-weight: bold;
+}
+/* SCANNER */
+/* SCANNER */
+.scanner-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #ffffff;
+  margin-top: 30px;
+}
+
+/* Marco del escáner */
+.scanner-frame {
+  width: 480px;
+  height: 120px;
+  border: 4px solid #006938;
+  border-radius: 20px;
+  position: relative;
+  background: linear-gradient(to bottom, #f9f9f9, #f0f0f0);
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 30px;
+}
+
+/* Esquinas amarillas */
+.scanner-frame::before,
+.scanner-frame::after {
+  content: '';
+  position: absolute;
+  width: 45px;
+  height: 45px;
+  border: 8px solid #F7BE00;
+  border-radius: 15px;
+}
+
+.scanner-frame::before {
+  top: -4px;
+  left: -4px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.scanner-frame::after {
+  bottom: -4px;
+  right: -4px;
+  border-left: none;
+  border-top: none;
+}
+
+/* Contenedor interno */
+.scanner-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+/* Texto a la izquierda */
+.scanner-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.scanner-title {
+  color: #000;
+  font-size: 26px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.scanner-subtitle {
+  color: #666;
+  font-size: 16px;
+}
+
+/* Ícono del código de barras a la derecha */
+.barcode-icon {
+  font-size: 60px;
+  color: #333;
+  margin-right: 10px;
+  margin-left: 170px;
+}
+
+/* Línea de escaneo animada */
+.scan-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, #cd4e4e, #cd4e4e, transparent);
+  animation: scan 2s infinite ease-in-out;
+  box-shadow: 0 0 10px #cd4e4e;
+}
+
+@keyframes scan {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  10%, 90% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(110px);
+    opacity: 1;
+  }
+}
+
+/*Ventana float precio*/
+/* Fondo oscuro translúcido detrás del popup */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  z-index: 100;
+}
+
+/* Mostrar el overlay */
+.popup-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Ventana emergente del producto */
+.product-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  background: #ffffff;
+  padding: 55px 60px;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  text-align: center;
+  width: 400px;
+  max-width: 90%;
+  z-index: 101;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+/* Cuando se muestra, se anima */
+.product-popup.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Título del producto */
+.product-popup h2 {
+  font-size: 22px;
+  color: #006938;
+  margin-bottom: 8px;
+}
+
+/* Precio */
+.product-popup .price {
+  font-size: 26px;
+  font-weight: bold;
+  color: #f5a623;
+  margin-bottom: 5px;
+}
+
+/* Código de barras */
+.product-popup .barcode {
+  font-size: 14px;
+  color: #7f8c8d;
+  margin-bottom: 10px;
+}
+
+/* Contador */
+.product-popup i {
+  color: #006938;
+  margin-right: 5px;
+}
+
+
+.barcode-icon {
+  font-size: 64px;
+  color: #333;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* SCAN LINE */
+.scan-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, #cd4e4e, #cd4e4e, transparent);
+  animation: scan 2s infinite ease-in-out;
+  box-shadow: 0 0 10px #cd4e4e;
+}
+
+@keyframes scan {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  10%, 90% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(110px);
+    opacity: 1;
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .header-title { font-size: 30px; }
+  .ads-label { font-size: 50px; }
+  .scanner-frame { width: 280px; height: 100px; }
+  .barcode-icon { font-size: 48px; }
+}

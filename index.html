@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verificador de Precios</title>
+  <link rel="stylesheet" href="CSS/styles.css">
+  <link rel="shortcut icon" href="IMG/Medio-logo.webp" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+  <input id="scannerInput" type="text" autofocus style="opacity:0; position:absolute; left:-9999px;">
+
+  <div class="main-container">
+    <!-- Logo colgante estilo "U" -->
+    <div class="logo-section">
+      <div class="logo-holder">
+        <img src="IMG/Medio-logo.webp" alt="Logo">
+      </div>
+    </div>
+
+    <!-- Header with title -->
+    <div class="header-section">
+      <div class="header-title">VERIFICAR PRECIO</div>
+    </div>
+
+    <!-- Content Area -->
+    <div class="content-area">
+      <!-- Big Advertising Section -->
+      <div class="ads-section">
+        <div class="ads-content">
+          <div class="ads-label"></div>
+        </div>
+      </div>
+
+      <!-- Scanner Section at Bottom -->
+      <div class="scanner-section">
+        <div class="scanner-frame">
+          <div class="scanner-content">
+            <div class="scanner-text">
+              <div class="scanner-title">ESCANEAR</div>
+              <div class="scanner-subtitle">CÓDIGO DE BARRA</div>
+            </div>
+            <i class="fa-solid fa-barcode barcode-icon"></i>
+          </div>
+          <div class="scan-line"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  
+  <!-- Popup -->
+  <div class="popup-overlay" id="popupOverlay"></div>
+  <div class="product-popup" id="productPopup">
+    <h2 id="productName">Nombre del Producto</h2>
+    <div class="price" id="productPrice">$0.00</div>
+    <div class="barcode" id="productBarcode">Código: 000000000000</div>
+    <div style="font-size: 14px; color: #95a5a6;">
+      <i class="fa-solid fa-clock"></i> Se cerrará en <span id="countdown">2</span> s
+    </div>
+  </div>
+
+  <!-- Status -->
+  <div id="status" class="status" style="display: none;"></div>
+
+  <script src="JS/script.js"></script>
+</body>
+
+</html>
